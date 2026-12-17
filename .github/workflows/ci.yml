@@ -1,4 +1,4 @@
-name: ci
+name: Check/Test
 
 on:
   push:
@@ -28,7 +28,7 @@ env:
 
 jobs:
 
-  quality:
+  check:
     strategy:
       matrix:
         python-version:
@@ -39,7 +39,6 @@ jobs:
         - "3.15"
 
     runs-on: ubuntu-latest
-    continue-on-error: true
 
     steps:
     - name: Checkout
@@ -78,10 +77,10 @@ jobs:
         name: objects.inv
         path: site/objects.inv
 
-  tests:
+  test:
 
     needs:
-    - quality
+    - check
     strategy:
       fail-fast: false
       matrix:
