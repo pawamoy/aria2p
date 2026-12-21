@@ -31,6 +31,8 @@ jobs:
   check:
     strategy:
       matrix:
+        os:
+        - ubuntu-latest
         python-version:
         - "3.11"
         - "3.12"
@@ -87,6 +89,8 @@ jobs:
         engine:
         - aria2
         - aria2-next
+        os:
+        - ubuntu-latest
         python-version:
         - "3.11"
         - "3.12"
@@ -97,7 +101,7 @@ jobs:
         - highest
         - lowest-direct
 
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os }}
     env:
       ARIA2_ENGINE: ${{ matrix.engine }}
     steps:

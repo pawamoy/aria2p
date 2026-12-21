@@ -4,7 +4,7 @@ _src_path: gh:pawamoy/copier-uv
 author_email: dev@pawamoy.fr
 author_fullname: Timothée Mazzucotelli
 author_username: pawamoy
-ci_cross_platform: true
+ci_cross_platform: false
 copyright_date: '2020'
 copyright_holder: Timothée Mazzucotelli
 copyright_holder_email: dev@pawamoy.fr
