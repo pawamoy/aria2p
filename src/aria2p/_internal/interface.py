@@ -820,7 +820,7 @@ class _Interface:
 
             # build set of copied lines
             copied_lines = set()
-            for line in pyperclip.paste().split("\n") + pyperclip.paste(primary=True).split("\n"):  # ty:ignore[unknown-argument]
+            for line in pyperclip.paste().split("\n"):
                 copied_lines.add(line.strip())
             with contextlib.suppress(KeyError):
                 copied_lines.remove("")

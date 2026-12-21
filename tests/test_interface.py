@@ -470,25 +470,29 @@ def test_click_out_bounds(server: Aria2Server, monkeypatch: pytest.MonkeyPatch) 
     assert "clicked outside of boundaries" in error_line
 
 
-def test_add_downloads_uris(server: Aria2Server, monkeypatch: pytest.MonkeyPatch) -> None:
-    clipboard_selection_downloads = ""
-    primary_selection_downloads = ""
+def test_add_downloads_from_clipboard(monkeypatch: pytest.MonkeyPatch) -> None:
+    # macOS clipboard backends accept no arguments.
+    clipboard = " http://localhost:8779/2 \n\nhttp://localhost:8779/1\nhttp://localhost:8779/2\n"
+    monkeypatch.setattr(pyperclip, "paste", lambda: clipboard)
+    interface = get_interface(monkeypatch)
 
+    interface.process_keyboard_event(Event.hit("a"))
+
+    # Show each copied URL once, without surrounding whitespace or blank lines.
+    assert interface.state == interface.State.ADD_DOWNLOADS
+    assert interface.downloads_uris == ["http://localhost:8779/1", "http://localhost:8779/2"]
+
+
+def test_add_downloads_uris(server: Aria2Server, monkeypatch: pytest.MonkeyPatch) -> None:
     uri1 = "http://localhost:8779/1"
     magnet1 = "magnet:?xt=urn:btih:RX46NCATYQRS3MCQNSEXVZGCCDNKTASQ"
-    clipboard_selection_downloads += f"{uri1}\n{magnet1}"
 
     uri2 = "http://localhost:8779/2"
     magnet2 = "magnet:?xt=urn:btih:VLYICEBJDQQ64SUGREZHD4IAD2FVCJCS"
-    primary_selection_downloads += f"{uri2}\n{magnet2}"
 
     # Each test supplies its own clipboard input while downloads use the real
     # daemon. System clipboards are shared by parallel workers and desktop apps.
-    monkeypatch.setattr(
-        pyperclip,
-        "paste",
-        lambda primary=False: primary_selection_downloads if primary else clipboard_selection_downloads,
-    )
+    monkeypatch.setattr(pyperclip, "paste", lambda: f"{uri1}\n{magnet1}\n{uri2}\n{magnet2}")
 
     interface = run_interface(
         monkeypatch,
@@ -512,14 +516,7 @@ def test_add_downloads_torrents_and_metalinks(server: Aria2Server, monkeypatch: 
     torrent_file = TESTS_DATA_DIR / "bunsenlabs-helium-4.iso.torrent"
     metalink_file = TESTS_DATA_DIR / "download.meta4"
 
-    clipboard_selection_download = f"{torrent_file.absolute()}"
-    primary_selection_download = f"{metalink_file.absolute()}"
-
-    monkeypatch.setattr(
-        pyperclip,
-        "paste",
-        lambda primary=False: primary_selection_download if primary else clipboard_selection_download,
-    )
+    monkeypatch.setattr(pyperclip, "paste", lambda: f"{torrent_file.absolute()}\n{metalink_file.absolute()}")
 
     interface = run_interface(
         monkeypatch,
