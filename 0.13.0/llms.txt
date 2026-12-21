@@ -1,0 +1,11 @@
+# aria2p
+
+> Command-line tool and library to interact with an aria2c daemon process with JSON-RPC.
+
+## Usage
+
+- [Overview](<https://pawamoy.github.io/aria2p/0.13.0/index.md>)
+
+## API
+
+- [API reference](<https://pawamoy.github.io/aria2p/0.13.0/reference/api/index.md>)
