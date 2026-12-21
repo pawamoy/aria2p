@@ -5,6 +5,36 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
 <!-- insertion marker -->
+## [0.13.0](https://github.com/pawamoy/aria2p/releases/tag/0.13.0) - 2026-12-21
+
+<small>[Compare with 0.12.3](https://github.com/pawamoy/aria2p/compare/0.12.3...0.13.0)</small>
+
+### Dependencies
+
+- Increase lower bound for loguru and websocket-client ([89b1c40](https://github.com/pawamoy/aria2p/commit/89b1c40630fb74f888a1f6de00bf33162a24e926) by Timothée Mazzucotelli).
+
+### Features
+
+- Implement search method and options (API/CLI) ([2339f67](https://github.com/pawamoy/aria2p/commit/2339f678c070659a4484921e466df086ae08e84b) by Timothée Mazzucotelli). [Issue-22](https://github.com/pawamoy/aria2p/issues/22)
+- Allowing specifying server path (instead of default /jsonrpc) ([847954e](https://github.com/pawamoy/aria2p/commit/847954ec97c0c0d914c668b56609d87bd5a990df) by Timothée Mazzucotelli). [Issue-131](https://github.com/pawamoy/aria2p/issues/131)
+- Allow (un)selecting torrent file through the API ([16faf8e](https://github.com/pawamoy/aria2p/commit/16faf8e376992648e0a5c6921ee63be27b3e217f) by Timothée Mazzucotelli). [Issue-61](https://github.com/pawamoy/aria2p/issues/61)
+- Support aria2-next ([6c5c465](https://github.com/pawamoy/aria2p/commit/6c5c465ded8b10be0356dd343ffc9f464bc4737c) by Timothée Mazzucotelli). [Issue-99](https://github.com/pawamoy/aria2p/issues/99)
+- Allow moving unfinished downloads ([2c8652e](https://github.com/pawamoy/aria2p/commit/2c8652e884cdd50f1d51a170f36d05545e4e68b6) by Timothée Mazzucotelli). [Issue-18](https://github.com/pawamoy/aria2p/issues/18)
+- Add list command ([7a47c6b](https://github.com/pawamoy/aria2p/commit/7a47c6b3fd3d2901e84dd47835015a1c53faf44c) by Timothée Mazzucotelli). [Issue-28](https://github.com/pawamoy/aria2p/issues/28)
+- Allow passing GIDs or Download objects in API methods ([74ff43f](https://github.com/pawamoy/aria2p/commit/74ff43f3d7175196a7ce6eea2494d3efe7b1262f) by Timothée Mazzucotelli). [Issue-12](https://github.com/pawamoy/aria2p/issues/12)
+
+### Bug Fixes
+
+- Fix clipboard detection on macOS ([91652d5](https://github.com/pawamoy/aria2p/commit/91652d589e8116d52185154277535e6402e75b13) by Timothée Mazzucotelli). [Issue-90](https://github.com/pawamoy/aria2p/issues/90)
+- Handle more exceptions when creating websocket connection ([b31e8c3](https://github.com/pawamoy/aria2p/commit/b31e8c3382ba7bdda3922c5763529e02e6f23e50) by Timothée Mazzucotelli).
+- Handle broken pipe when terminating websocket ([c272e87](https://github.com/pawamoy/aria2p/commit/c272e8761189501478390210048a37f3de6b3866) by Timothée Mazzucotelli).
+
+### Code Refactoring
+
+- Improve logging ([fa7c588](https://github.com/pawamoy/aria2p/commit/fa7c5883389e4c915a60cc73a7be447870d0262e) by Timothée Mazzucotelli). [Issue-8](https://github.com/pawamoy/aria2p/issues/8)
+- Support `Path` where file paths are accepted ([872520a](https://github.com/pawamoy/aria2p/commit/872520a55e0bca76bb36354bda064250eb750769) by Timothée Mazzucotelli). [Issue-10](https://github.com/pawamoy/aria2p/issues/10)
+- Validate option types and values ([2af179f](https://github.com/pawamoy/aria2p/commit/2af179f0b29f763d3929863013f4d5c2ecb6ef73) by Timothée Mazzucotelli). [Issue-14](https://github.com/pawamoy/aria2p/issues/14)
+
 ## [0.12.3](https://github.com/pawamoy/aria2p/releases/tag/0.12.3) - 2026-10-06
 
 <small>[Compare with 0.12.2](https://github.com/pawamoy/aria2p/compare/0.12.2...0.12.3)</small>
